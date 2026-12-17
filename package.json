@@ -1,0 +1,73 @@
+{
+  "name": "@selimcan/solar-ephemeris",
+  "version": "1.0.0",
+  "description": "High-precision offline solar position, sunrise/sunset, twilight, solar noon/nadir, and golden/blue hour light windows in pure TypeScript ESM.",
+  "license": "MIT",
+  "author": {
+    "name": "Selimcan Yazilim Sanayi ve Ticaret Ltd. Sti.",
+    "email": "info@selimcan.com",
+    "url": "https://selimcan.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/selimcancom/solar-ephemeris.git"
+  },
+  "homepage": "https://github.com/selimcancom/solar-ephemeris#readme",
+  "bugs": {
+    "url": "https://github.com/selimcancom/solar-ephemeris/issues",
+    "email": "info@selimcan.com"
+  },
+  "keywords": [
+    "astronomy",
+    "solar-ephemeris",
+    "sun-position",
+    "sunrise",
+    "sunset",
+    "twilight",
+    "solar-noon",
+    "golden-hour",
+    "blue-hour",
+    "vsop87",
+    "typescript"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings src test",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@selimcan/astronomy-calendar": "^1.0.0",
+    "@selimcan/sky-geometry": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxlint": "1.98.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

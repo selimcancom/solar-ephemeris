@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a numerical discrepancy, runtime failure, or type issue in @selimcan/solar-ephemeris
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Package Version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime Environment
+      options:
+        - Node.js 20+
+        - Browser (Chromium / Firefox / Safari)
+        - Cloudflare Workers
+        - Deno / Bun
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal Reproduction
+      description: Provide a self-contained ESM snippet showing the input and function call.
+      render: typescript
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs Actual Result
+      description: Include units, timestamps, coordinates, and the exact error or output returned.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Primary Reference (Optional)
+      description: "If reporting an accuracy or standards issue, cite the primary source (NASA/JPL Horizons DE441 solar positions, USNO rstt/oneday tables, IMCCE VSOP87D)."
